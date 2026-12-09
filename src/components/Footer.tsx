@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
       <div className="w-full px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[var(--color-on-surface-variant)]">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-code-sm text-xs text-[var(--color-on-surface-variant)]">
-            © 2024 QA Agent Hub • SauceDemo Automation Core
+            © 2026 QA Agent Hub • SauceDemo Automation Core
           </span>
           <span className="font-label-badge uppercase px-2 py-0.5 rounded bg-[var(--color-surface-container)] text-[var(--color-secondary)] border border-[var(--color-surface-container-highest)]/50">
             Engine: Playwright v1.63
@@ -18,7 +18,7 @@ export const Footer: React.FC = () => {
             Worker Cluster: 4/4 Active
           </span>
           <span>•</span>
-          <span className="text-[var(--color-tertiary)]">SQLite Sync: Realtime WAL</span>
+          <span className="text-[var(--color-tertiary)]">Database: Supabase</span>
         </div>
       </div>
     </footer>

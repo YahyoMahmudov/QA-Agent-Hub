@@ -33,6 +33,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [timeFilter, setTimeFilter] = useState<'24h' | '7d' | '30d'>('24h');
   const [selectedRun, setSelectedRun] = useState<TestRunItem | null>(null);
   const [recentRuns, setRecentRuns] = useState<TestRunItem[]>([]);
+  const [showAllRuns, setShowAllRuns] = useState(false);
   const [overview, setOverview] = useState<DashboardOverview | null>(null);
 
   useEffect(() => {
@@ -266,12 +267,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[var(--color-surface-container-high)] text-[11px] font-code-sm text-[var(--color-outline)] uppercase tracking-wider">
-                  <th className="pb-3 font-semibold">Persona Profile</th>
-                  <th className="pb-3 font-semibold">Auth State</th>
-                  <th className="pb-3 font-semibold">PLP Visuals</th>
-                  <th className="pb-3 font-semibold">Checkout Flow</th>
-                  <th className="pb-3 font-semibold text-right">Avg Duration</th>
-                  <th className="pb-3 font-semibold text-right">Trace</th>
+                  <th className="pb-3 pr-4 font-semibold whitespace-nowrap">Persona Profile</th>
+                  <th className="pb-3 pr-4 font-semibold whitespace-nowrap">Auth State</th>
+                  <th className="pb-3 pr-4 font-semibold whitespace-nowrap">PLP Visuals</th>
+                  <th className="pb-3 pr-4 font-semibold whitespace-nowrap">Checkout Flow</th>
+                  <th className="pb-3 pr-4 font-semibold text-right whitespace-nowrap">Duration</th>
+                  <th className="pb-3 font-semibold text-right whitespace-nowrap">Trace</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--color-surface-container-high)]/60 text-xs font-body-sm">
@@ -284,10 +285,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 )}
                 {personaMatrix.map((p) => (
                   <tr key={p.persona} className="hover:bg-[var(--color-surface-container)]/50 transition-colors">
-                    <td className="py-3 font-mono font-medium text-[var(--color-on-surface)]">
+                    <td className="py-3 pr-4 font-mono font-medium text-[var(--color-on-surface)] whitespace-nowrap">
                       {p.persona}
                     </td>
-                    <td className="py-3">
+                    <td className="py-3 pr-4">
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
@@ -300,19 +301,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         ></span>
                         <span className="text-[var(--color-on-surface-variant)]">{p.auth.label}</span>
                       </div>
-                      <span className="text-[10px] text-[var(--color-outline)] font-mono truncate block max-w-[160px]">{p.auth.note}</span>
+                      <span className="text-[10px] text-[var(--color-outline)] font-mono truncate block max-w-[130px]">{p.auth.note}</span>
                     </td>
-                    <td className="py-3">
+                    <td className="py-3 pr-4">
                       <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold ${statusPillClass(p.plp.status)}`}>
                         {p.plp.label}
                       </span>
-                      <div className="text-[10px] text-[var(--color-outline)] mt-0.5 font-mono truncate max-w-[160px]">{p.plp.note}</div>
+                      <div className="text-[10px] text-[var(--color-outline)] mt-0.5 font-mono truncate max-w-[130px]">{p.plp.note}</div>
                     </td>
-                    <td className="py-3">
+                    <td className="py-3 pr-4">
                       <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold ${statusPillClass(p.checkout.status)}`}>
                         {p.checkout.label}
                       </span>
-                      <div className="text-[10px] text-[var(--color-outline)] mt-0.5 font-mono truncate max-w-[160px]">{p.checkout.note}</div>
+                      <div className="text-[10px] text-[var(--color-outline)] mt-0.5 font-mono truncate max-w-[130px]">{p.checkout.note}</div>
                     </td>
                     <td className="py-3 text-right font-mono">
                       <span
@@ -420,7 +421,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Recent Playwright Test Executions
             </h2>
             <p className="font-code-sm text-xs text-[var(--color-outline)]">
-              Automated worker threads running against Chromium 153 Headless
+              Latest results from Playwright runs against Chromium headless
             </p>
           </div>
           <button
@@ -451,7 +452,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </td>
                 </tr>
               )}
-              {recentRuns.map((run) => (
+              {(showAllRuns ? recentRuns : recentRuns.slice(0, 8)).map((run) => (
                 <tr key={run.id} className="hover:bg-[var(--color-surface-container)]/50 transition-colors">
                   <td className="py-3 font-mono font-medium text-[var(--color-primary)]">
                     {run.spec}
@@ -498,6 +499,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               ))}
             </tbody>
           </table>
+          {recentRuns.length > 8 && (
+            <div className="pt-3 text-center">
+              <button
+                onClick={() => setShowAllRuns((v) => !v)}
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--color-primary)] hover:bg-[var(--color-surface-container)] transition-colors"
+              >
+                {showAllRuns ? 'Show fewer runs' : `Show all ${recentRuns.length} runs`}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
