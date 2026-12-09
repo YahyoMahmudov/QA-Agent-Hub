@@ -93,7 +93,7 @@ h3. Reproduction Steps
 
 h3. Trace Artifacts
 * Playwright Zip: ${jiraModalIssue.traceArtifact || 'trace_run_8941.zip'}
-* Vault Record: local.db #${jiraModalIssue.id}`;
+* Vault Record: Supabase issues #${jiraModalIssue.id}`;
     } else if (jiraFormatTab === 'markdown') {
       content = `## [SauceDemo] ${jiraModalIssue.title}
 - **Issue ID**: \`${jiraModalIssue.id}\`
@@ -289,7 +289,7 @@ ${jiraModalIssue.diagnostic}
                 <th className="p-3.5 font-semibold">Source</th>
                 <th className="p-3.5 font-semibold">Severity</th>
                 <th className="p-3.5 font-semibold">Status</th>
-                <th className="p-3.5 font-semibold">Last Seen</th>
+                <th className="p-3.5 font-semibold whitespace-nowrap">Last Seen</th>
                 <th className="p-3.5 font-semibold text-right">Actions</th>
               </tr>
             </thead>
@@ -312,20 +312,20 @@ ${jiraModalIssue.diagnostic}
                       />
                     </td>
                     <td className="p-3.5">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-[var(--color-primary-container)]">{issue.id}</span>
+                      <div className="flex items-start gap-2">
+                        <span className="font-mono font-bold text-[var(--color-primary-container)] whitespace-nowrap shrink-0">{issue.id}</span>
                         <span className="font-semibold text-[var(--color-on-surface)]">{issue.title}</span>
                       </div>
-                      <div className="text-[11px] font-mono text-[var(--color-outline)] mt-0.5 truncate max-w-lg">
+                      <div className="text-[11px] font-mono text-[var(--color-outline)] mt-0.5 truncate max-w-sm">
                         {issue.diagnostic}
                       </div>
                     </td>
                     <td className="p-3.5">
-                      <span className="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-surface-container-high)] text-[var(--color-primary)] font-mono text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-surface-container-high)] text-[var(--color-primary)] font-mono text-[10px] whitespace-nowrap">
                         {issue.area}
                       </span>
                     </td>
-                    <td className="p-3.5 font-mono text-[var(--color-on-surface-variant)] text-xs">
+                    <td className="p-3.5 font-mono text-[var(--color-on-surface-variant)] text-xs whitespace-nowrap">
                       {issue.source}
                     </td>
                     <td className="p-3.5">
@@ -357,7 +357,7 @@ ${jiraModalIssue.diagnostic}
                         <option value="resolved">Resolved</option>
                       </select>
                     </td>
-                    <td className="p-3.5 font-mono text-[11px] text-[var(--color-outline)]">
+                    <td className="p-3.5 font-mono text-[11px] text-[var(--color-outline)] whitespace-nowrap">
                       {issue.lastSeen}
                     </td>
                     <td className="p-3.5 text-right">
@@ -387,7 +387,7 @@ ${jiraModalIssue.diagnostic}
           <div className="h-40 bg-[var(--color-surface-container-lowest)] rounded-lg overflow-hidden flex items-center justify-center border border-[var(--color-surface-container-high)]">
             <img
               alt="Backpack 404 trace"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwLC7MO2uxaaiXptDmhWOC3rI424-IJff7rifcHEl8z7S5G8X_VTNn2JPUbqN4Kc4K4tRsNDTeegnEVNi8RwIxuqfbuAfTY5tMHShn7df_GoSObOT-xwWZEMzb8FDFmyFY4ijFZEUmC1C9DBphd4-EC0bR1lmUZt5NChGsAnPROSvMN68I6Pth4AqzXrI-XrPgE-tV4g9SVweMRMh5x1703duZfwLH02uP8yLmI3UaP79mWn99Rx2TxA"
+              src="/artifacts/backpack.svg"
               className="h-full w-auto object-cover"
               referrerPolicy="no-referrer"
             />
@@ -405,7 +405,7 @@ ${jiraModalIssue.diagnostic}
           <div className="h-40 bg-[var(--color-surface-container-lowest)] rounded-lg overflow-hidden flex items-center justify-center border border-[var(--color-surface-container-high)]">
             <img
               alt="Checkout failure snapshot"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7DdDf9mtdG4VP7IEa7ggWzNEg2pfG__de3Qxm8zPJYaZnjz9kDEnyXdsvnxySHMSkTnSmRv-9_AyL3UnGPphg6jB5RN-c7NthOZJ1YcSS3KXkJr2wx5PZDkXLEQubJyUowe07HzOksgDzLHJBh31q4S8gj1HxJiYzhdls4tFT2S1aODbmXh01HY39WsiesQsg3P6TE8eT3gFIpSBAfEqriYLk_tHDJlIBXoWBYrqfoQWf6wDUK1we-A"
+              src="/artifacts/checkout-snapshot.svg"
               className="h-full w-auto object-cover"
               referrerPolicy="no-referrer"
             />
@@ -423,7 +423,7 @@ ${jiraModalIssue.diagnostic}
           <div className="h-40 bg-[var(--color-surface-container-lowest)] rounded-lg overflow-hidden flex items-center justify-center border border-[var(--color-surface-container-high)]">
             <img
               alt="Bolt t-shirt zero price"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoupMFt4CDhqXM0jLZ0C9VWl8L_JcZMEMiPc8NlfLBD1y-PSV4lVmSChzkcGL7rtIF8QBcXNDjFIsFaXZIkDc2p1sMxP2EQbZaEaaaD0Oe2QQ68PoFMPkOlbiF73-K1OwtyzmS758nx4bfcjVBQejOExZwm65hKOSM4-qYo59Nr35BmU8qxHq9VHMcZX5yrMcXE6c0mUUPQSnY2CHoOOouytntXVKGfzPrHPbB-iIYkiy415Z5cKn1zQ"
+              src="/artifacts/bolt-shirt.svg"
               className="h-full w-auto object-cover"
               referrerPolicy="no-referrer"
             />

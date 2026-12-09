@@ -109,7 +109,7 @@ export const RunSuiteModal: React.FC<RunSuiteModalProps> = ({
         appendLog(`[ERROR] ${evt.message}`);
       } else if (evt.type === 'end') {
         appendLog(
-          `[SUMMARY] Suite finished: ${evt.passed} Passed, ${evt.failed} Failed. Synced results to local_qa_vault.db`
+          `[SUMMARY] Suite finished: ${evt.passed} Passed, ${evt.failed} Failed. Results saved to Supabase`
         );
       } else if (evt.type === 'closed') {
         setIsRunning(false);

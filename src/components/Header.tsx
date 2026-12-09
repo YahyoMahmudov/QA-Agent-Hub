@@ -55,31 +55,30 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-surface-container-lowest)]/90 backdrop-blur-md border-b border-[var(--color-surface-container-high)]/60">
       <div className="h-16 w-full px-4 sm:px-6 flex items-center justify-between">
-        {/* Left: Brand + SQLite Status */}
+        {/* Left: Brand + database status */}
         <div className="flex items-center gap-3 lg:gap-4">
           <button
             onClick={() => onTabChange('dashboard')}
-            className="flex items-center gap-2.5 text-left group"
+            className="flex items-center gap-2.5 text-left group shrink-0"
           >
             <img
               alt="QA Agent Hub Logo"
               className="h-8 w-auto object-contain transition-transform group-hover:scale-105"
               src="/logo.svg"
             />
-            <span className="font-headline-md text-lg sm:text-xl text-[var(--color-on-surface)] font-bold tracking-tight">
+            <span className="font-headline-md text-lg sm:text-xl text-[var(--color-on-surface)] font-bold tracking-tight whitespace-nowrap">
               QA Agent Hub
             </span>
           </button>
 
-          <div className="hidden xl:flex items-center gap-2">
-            <span className="font-label-badge uppercase px-2 py-1 rounded bg-[var(--color-surface-container)] text-[var(--color-primary)] border border-[var(--color-surface-container-highest)]/50">
+          <div className="hidden 2xl:flex items-center gap-2">
+            <span className="font-label-badge uppercase whitespace-nowrap px-2 py-1 rounded bg-[var(--color-surface-container)] text-[var(--color-primary)] border border-[var(--color-surface-container-highest)]/50">
               SauceDemo Suite
             </span>
             <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--color-surface-container-low)] border border-[var(--color-surface-container-highest)]/40">
               <span className="w-2 h-2 rounded-full bg-[var(--color-secondary)] animate-pulse"></span>
-              <span className="font-code-sm text-xs text-[var(--color-on-surface-variant)]">
-                SQLite: connected (local_qa_vault.db
-                {dbSizeMB != null ? ` - ${dbSizeMB} MB` : ''} • {recordCount.toLocaleString()} rows)
+              <span className="font-code-sm text-xs text-[var(--color-on-surface-variant)] whitespace-nowrap">
+                Supabase: connected • {recordCount.toLocaleString()} rows
               </span>
             </div>
           </div>
@@ -93,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={item.id}
                 onClick={() => onTabChange(item.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
                   isActive
                     ? 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] font-semibold shadow-sm'
                     : 'text-[var(--color-on-surface-variant)] hover:bg-[var(--color-surface-container)] hover:text-[var(--color-on-surface)]'
@@ -107,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right: Environment Info + Run Suite CTA + Notifications + Profile */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--color-surface-container-low)] border border-[var(--color-surface-container-highest)]/50">
+          <div className="hidden min-[1800px]:flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--color-surface-container-low)] border border-[var(--color-surface-container-highest)]/50">
             <span className="font-code-sm text-xs text-[var(--color-secondary)]">
               https://www.saucedemo.com
             </span>
@@ -119,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onRunFullSuite}
             type="button"
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] text-xs sm:text-sm font-semibold hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)] transition-all shadow-md active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)] transition-all shadow-md active:scale-95 cursor-pointer"
           >
             <span className="material-symbols-outlined text-base sm:text-lg">play_arrow</span>
             <span>Run Full Suite</span>
@@ -244,11 +243,12 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               className="flex items-center gap-1 pl-1 cursor-pointer group"
             >
-              <img
-                alt="Profile"
-                className="w-8 h-8 rounded-full object-cover ring-1 ring-[var(--color-tertiary)]/40 group-hover:ring-[var(--color-tertiary)] transition-all"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8qZvJOIVnH6StyAz1ICjFe6ywit-12eKpRRnpnSStONKWpI4bGYdUamSP3zgUkuEgaphSsWyFDufauUQ5h4ymYG9eJQVkzG9PhuIq0nxrXWYl1IcM8SPF4Li9KP2y8ADziUR3kZ36c2Xc4nKW4kqwOTpsB-7DWHYX_WdB-eUC7gPFGC5n8Fqx7u6qM0577E_dTzDdoaI1eeUnTgzwzqKUMYZZzZ96M7zvs7LgJmfQQfEKzY4ljVEM8w"
-              />
+              <span
+                aria-label="Profile"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-gradient-to-br from-indigo-500 to-cyan-500 text-white ring-1 ring-[var(--color-tertiary)]/40 group-hover:ring-[var(--color-tertiary)] transition-all"
+              >
+                YM
+              </span>
               <span className="material-symbols-outlined text-[var(--color-on-surface-variant)] group-hover:text-[var(--color-on-surface)] transition-colors text-sm">
                 expand_more
               </span>
@@ -257,8 +257,8 @@ export const Header: React.FC<HeaderProps> = ({
             {showUserMenu && (
               <div className="absolute right-0 mt-2 w-64 rounded-xl bg-[var(--color-surface-container-low)] border border-[var(--color-surface-container-highest)] shadow-2xl z-50 p-2 text-xs">
                 <div className="px-3 py-2 border-b border-[var(--color-surface-container-high)] mb-1">
-                  <p className="font-semibold text-[var(--color-on-surface)] text-sm">Sarah Jenkins</p>
-                  <p className="text-[var(--color-outline)] text-[11px] font-mono">Lead QA Automation Architect</p>
+                  <p className="font-semibold text-[var(--color-on-surface)] text-sm">Yahyo Mahmudov</p>
+                  <p className="text-[var(--color-outline)] text-[11px] font-mono">QA Automation Engineer</p>
                   <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-[var(--color-surface-container)] text-[var(--color-secondary)] font-mono text-[10px]">
                     Role: Admin / SDET
                   </span>
@@ -285,7 +285,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
                 <div className="border-t border-[var(--color-surface-container-high)] my-1"></div>
                 <div className="px-3 py-1 text-[10px] text-[var(--color-outline)]">
-                  SQLite Cluster: 4 Worker Threads (PID 4912-4915)
+                  Data: Supabase • Runner: Vercel + Chromium
                 </div>
               </div>
             )}

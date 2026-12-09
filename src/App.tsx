@@ -91,7 +91,7 @@ export default function App() {
       .then(setIssues)
       .catch(() => {});
     showToast(
-      `Suite run complete: ${passed} passed, ${failed} failed. Synced results to local_qa_vault.db`,
+      `Suite run complete: ${passed} passed, ${failed} failed. Results saved to Supabase`,
       'sync'
     );
   };

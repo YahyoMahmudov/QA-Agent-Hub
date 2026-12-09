@@ -288,13 +288,13 @@ export const FunctionalTestsView: React.FC<FunctionalTestsViewProps> = ({
               <div className="relative">
                 <img
                   alt="Checkout failure DOM snapshot"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4MVkefb7lALO_fpBospcm8y5BrzT4Mt2wla_hj5ihJAT3hTjTxXxA4vmU-KseN26gAgsr-IfNoJxcD8O2p4WcMmlUWZnkijsnTec3yue-ohJaHjIwAFHEbJ6-8Bs2BYPUYhOcrwDO45cCbxus4AR8o29heEQhS_T-AwaNXYaanuAj8jCwnR6_5cLcn7YSc7NBllHl_7l69_UIKlbrX75u8Z3MjaAkE4B3SxSa4A8MZA9h_xDzbC60wQ"
+                  src="/artifacts/checkout-snapshot.svg"
                   className="w-full h-auto object-cover"
                   referrerPolicy="no-referrer"
                 />
 
                 {/* Visual locator highlight callout */}
-                <div className="absolute top-[48%] left-[28%] border-2 border-[var(--color-error)] bg-[var(--color-error-container)]/50 text-[var(--color-on-error-container)] text-[10px] font-mono px-2 py-0.5 rounded shadow-lg animate-pulse">
+                <div className="absolute top-[46%] left-[26.5%] border-2 border-[var(--color-error)] bg-[var(--color-error-container)]/50 text-[var(--color-on-error-container)] text-[10px] font-mono px-2 py-0.5 rounded shadow-lg animate-pulse">
                   Target: #last-name (Input Locked)
                 </div>
               </div>

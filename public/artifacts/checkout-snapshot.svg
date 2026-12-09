@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Arial, sans-serif">
+<rect width="800" height="450" fill="#ffffff"/>
+<rect width="800" height="64" fill="#ffffff"/><line x1="0" y1="64" x2="800" y2="64" stroke="#ededed" stroke-width="2"/>
+<text x="400" y="42" font-size="26" fill="#132322" text-anchor="middle">Swag Labs</text>
+<rect x="0" y="64" width="800" height="46" fill="#ffffff"/><line x1="0" y1="110" x2="800" y2="110" stroke="#ededed" stroke-width="2"/>
+<text x="32" y="94" font-size="18" font-weight="600" fill="#132322">Checkout: Your Information</text>
+<rect x="200" y="140" width="400" height="44" rx="4" fill="#fff" stroke="#ededed" stroke-width="2"/>
+<text x="216" y="168" font-size="15" fill="#132322">Standard</text>
+<rect x="200" y="200" width="400" height="44" rx="4" fill="#fbeaea" stroke="#e2231a" stroke-width="2"/>
+<rect x="200" y="260" width="400" height="44" rx="4" fill="#fff" stroke="#ededed" stroke-width="2"/>
+<text x="216" y="288" font-size="15" fill="#9a9a9a">Zip/Postal Code</text>
+<rect x="200" y="350" width="180" height="44" rx="4" fill="#fff" stroke="#e2e2e2" stroke-width="2"/>
+<text x="290" y="378" font-size="15" fill="#132322" text-anchor="middle">Cancel</text>
+<rect x="420" y="350" width="180" height="44" rx="4" fill="#3ddc91"/>
+<text x="510" y="378" font-size="15" font-weight="700" fill="#132322" text-anchor="middle">Continue</text></svg>

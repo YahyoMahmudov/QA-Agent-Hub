@@ -80,7 +80,7 @@ export const ReviewPinsView: React.FC<ReviewPinsViewProps> = ({
           Visual Review Pins & Bookmarklet Injector
         </h1>
         <p className="font-body-md text-sm text-[var(--color-on-surface-variant)] mt-1">
-          Drop visual QA pins directly inside the live SauceDemo DOM. Automatically captures XPath, computed styles, viewport coordinates, and syncs into the SQLite test vault.
+          Drop visual QA pins directly inside the live SauceDemo DOM. Automatically captures XPath, computed styles, viewport coordinates, and saves them to the Supabase test vault.
         </p>
       </div>
 
@@ -276,7 +276,7 @@ export const ReviewPinsView: React.FC<ReviewPinsViewProps> = ({
                   <div className="h-28 bg-[var(--color-surface-container-lowest)] rounded flex items-center justify-center relative overflow-hidden border border-[var(--color-error-container)]/50">
                     <img
                       alt="Sauce Labs Backpack"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvtE7afTIznNLeVG8oWcdeO5oOoFoVcPFQGRPJgpAdn52--oIZdgujNlH7jeV8hdNOd-SqNcMLI5ta0H0JrYt4Tlx6XHqL7jn6RBLuBWjeVrtNczg_1OVJhyBAV_ICrWE_FTz5RSXnjKNS_UeqTWfe31pOYnG9xZYXb0L4SRqnQzOhdMj2gmTjbKM-JJaXfAhlXJGzcWE6NoaLT2OTBGyg01Fg79iUOJKI2eS1gsAQGeDm7hQPZt9gyw"
+                      src="/artifacts/backpack.svg"
                       className="h-24 w-auto object-contain"
                       referrerPolicy="no-referrer"
                     />
@@ -320,7 +320,7 @@ export const ReviewPinsView: React.FC<ReviewPinsViewProps> = ({
                   <div className="h-28 bg-[var(--color-surface-container-lowest)] rounded flex items-center justify-center relative overflow-hidden border border-[var(--color-tertiary-container)]/40">
                     <img
                       alt="Sauce Labs Bike Light"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwYvsWC-5HyeY6Lqm7q6QtqsiZTi12tZVCkpvYMg6xaqXctxP27APMuSY1UqMgHPQfbU_6ZPo3mRNKpHvl5V15PUTaRc1WFbtG40CQUyH9mHm0Fdv3witJy7FStIYsCvyeR-jaaW28JFCWbxFqnF3E6FM9YaexTlA7T4Ql50gFvg62FCglXthwTkvdoQzHTQH52X_cuUazxx7QsOk2lwfQuJymV3r34gd9KZiD1OA6ywfQamerfoU-Vg"
+                      src="/artifacts/bike-light.svg"
                       className="h-24 w-auto object-contain"
                       referrerPolicy="no-referrer"
                     />
@@ -449,7 +449,7 @@ export const ReviewPinsView: React.FC<ReviewPinsViewProps> = ({
                 type="submit"
                 className="w-full py-2 rounded-lg bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] font-bold text-xs hover:bg-[var(--color-primary)] transition-all cursor-pointer shadow-md"
               >
-                + Save Pin to SQLite Vault
+                + Save Pin
               </button>
             </form>
           </div>
@@ -462,7 +462,7 @@ export const ReviewPinsView: React.FC<ReviewPinsViewProps> = ({
                   Active Review Pins ({filteredPins.length})
                 </h2>
                 <p className="font-code-sm text-xs text-[var(--color-outline)]">
-                  Visual defect anchors registered in SQLite local.db
+                  Visual defect anchors saved in Supabase
                 </p>
               </div>
 
